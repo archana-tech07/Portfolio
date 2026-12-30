@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A. Archana — Computer Science & Engineering Student Portfolio. Learning today, building tomorrow with C, Java, HTML, CSS, and JavaScript.">
+  <meta name="keywords" content="A. Archana, Archana, Computer Science, CSE, St. Xavier's Catholic College of Engineering, Portfolio, Java, C, Web Design">
+  <meta name="author" content="A. Archana">
+  <meta property="og:title" content="A. Archana | Learning Today. Building Tomorrow.">
+  <meta property="og:description" content="Personal portfolio of A. Archana, 2nd-year Computer Science student at St. Xavier's Catholic College of Engineering.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050F26">
+
+  <title>A. Archana | Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts: Syne (Sculptural Display), Cormorant Garamond (Editorial Italic Serif), Inter (Clean Body), JetBrains Mono (Micro Index) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6.5.1 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=ach1">
+
+  <!-- Three.js Import Map (CDN) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Full-Screen 3D Snowy Mountain World -->
+  <div id="webgl-scene" class="webgl-scene" aria-hidden="true"></div>
+
+  <!-- Lightweight Fallback Artwork (auto-shown if WebGL unavailable / low-end device) -->
+  <div class="fallback-scene" aria-hidden="true">
+    <img src="assets/alpine-summit.svg" alt="" class="fallback-img">
+    <div class="fallback-overlay"></div>
+  </div>
+
+  <!-- Gentle Readability Gradient over 3D Scene -->
+  <div class="world-scrim" aria-hidden="true"></div>
+
+  <!-- Clean Top Navigation -->
+  <header class="navbar-wrapper" id="header">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <a href="#home" class="nav-brand" aria-label="A. Archana Homepage">
+        <span class="brand-mark">A.</span> <span class="brand-name">Archana</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="assets/Archana_A_Resume.pdf" class="btn btn-nav resume-btn" id="nav-resume-btn" download="Archana_A_Resume.pdf">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          <span>Resume</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subtle Right-Side Scroll Line -->
+  <aside class="elevation-rail" aria-label="Page sections">
+    <div class="rail-line"><div class="rail-fill" id="rail-progress"></div></div>
+    <ul>
+      <li><a href="#home" class="rail-dot active" data-section="home" aria-label="Home"></a></li>
+      <li><a href="#about" class="rail-dot" data-section="about" aria-label="About"></a></li>
+      <li><a href="#skills" class="rail-dot" data-section="skills" aria-label="Skills"></a></li>
+      <li><a href="#journey" class="rail-dot" data-section="journey" aria-label="Journey"></a></li>
+      <li><a href="#projects" class="rail-dot" data-section="projects" aria-label="Projects"></a></li>
+      <li><a href="#achievements" class="rail-dot" data-section="achievements" aria-label="Achievements"></a></li>
+      <li><a href="#contact" class="rail-dot" data-section="contact" aria-label="Contact"></a></li>
+    </ul>
+  </aside>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <span class="drawer-brand">A. Archana</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ul class="drawer-menu">
+      <li><a href="#home" class="drawer-link">Home</a></li>
+      <li><a href="#about" class="drawer-link">About Me</a></li>
+      <li><a href="#skills" class="drawer-link">My Skills</a></li>
+      <li><a href="#journey" class="drawer-link">My Journey</a></li>
+      <li><a href="#projects" class="drawer-link">My Projects</a></li>
+      <li><a href="#achievements" class="drawer-link">Achievements</a></li>
+      <li><a href="#contact" class="drawer-link">Contact</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <a href="assets/Archana_A_Resume.pdf" class="btn btn-primary btn-block resume-btn" download="Archana_A_Resume.pdf">
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Resume
+      </a>
+      <div class="drawer-socials">
+        <a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/archana-a-6281b3386" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main>
+    <!-- 01. HERO — FULL-BLEED CINEMATIC 3D STAGE -->
+    <section class="section hero-section" id="home">
+      <div class="container hero-stage">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-greeting hero-anim">
+              <span>HELLO, I&rsquo;M</span>
+              <span class="greeting-rule" aria-hidden="true"></span>
+            </p>
+
+            <h1 class="hero-title word-reveal">
+              <span class="hero-title-line hero-title-main">A.&nbsp;ARCHANA</span>
+            </h1>
+
+            <p class="hero-role hero-anim">COMPUTER SCIENCE &amp; ENGINEERING STUDENT</p>
+
+            <p class="hero-tagline hero-anim">
+              &ldquo;Learning <span class="tag-cyan">Today. Building</span> Tomorrow.&rdquo;
+            </p>
+
+            <div class="hero-typing hero-anim">
+              <span class="typing-text" id="typing-text">Aspiring Software Engineer</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+
+            <div class="hero-cta hero-anim">
+              <a href="#projects" class="btn btn-primary hero-btn-glow">
+                <span>Explore My Work</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline hero-btn-ghost">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>Get In Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-figure" aria-label="Portrait of A. Archana">
+            <div class="hero-figure-scroll">
+              <div class="figure-glow" aria-hidden="true"></div>
+
+              <!-- Liquid Glass Mirror Panel behind the portrait -->
+              <div class="portrait-glass-panel" aria-hidden="true">
+                <span class="glass-sheen"></span>
+              </div>
+
+              <!-- Subtle floating glass particles around the frame -->
+              <span class="glass-particle gp-1" aria-hidden="true"></span>
+              <span class="glass-particle gp-2" aria-hidden="true"></span>
+              <span class="glass-particle gp-3" aria-hidden="true"></span>
+              <span class="glass-particle gp-4" aria-hidden="true"></span>
+              <span class="glass-particle gp-5" aria-hidden="true"></span>
+
+              <img src="assets/archana-cutout.png" alt="A. Archana" class="hero-cutout">
+
+              <!-- Luminous sweeping cyan orbital arc across lower silhouette -->
+              <svg class="figure-arc" viewBox="0 0 560 220" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                    <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                    <stop offset="68%" stop-color="#e0f2fe" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="arcGlow" x="-20%" y="-40%" width="140%" height="180%">
+                    <feGaussianBlur stdDeviation="5" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <path d="M 28 74 C 130 165, 395 162, 532 52" stroke="url(#heroArcGrad)" stroke-width="5" stroke-linecap="round" filter="url(#arcGlow)"/>
+                <path d="M 48 86 C 148 164, 392 158, 514 66" stroke="url(#heroArcGrad)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar hero-anim">
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/archana-a-6281b3386" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-circle">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-circle">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:archanaayyappan2007@gmail.com" aria-label="Email" class="social-circle">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <a href="#about" class="scroll-hint" aria-label="Scroll down">
+            <span>Scroll Down</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT ME (Spacious Editorial Band) -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-eyebrow">ABOUT ME</div>
+        <h2 class="section-title word-reveal">Every great journey starts with curiosity.</h2>
+
+        <div class="about-grid">
+          <div class="about-text reveal-up">
+            <p class="about-quote">
+              &ldquo;Every great journey starts with curiosity. I&rsquo;m a student who loves learning about technology,
+              building clean websites and exploring software engineering. I enjoy turning ideas into real projects
+              and learning something new every day.&rdquo;
+            </p>
+            <p class="about-body">
+              I am currently studying in my second year of <strong>B.E. Computer Science and Engineering</strong> at
+              <strong>St. Xavier&rsquo;s Catholic College of Engineering</strong> (SXCCE). With strong basics in
+              <strong>C</strong> and <strong>Java</strong>, and a love for designing clean pages with
+              <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>, I maintained an
+              <strong>8.71 CGPA</strong> in my first year and stay excited for every new challenge ahead.
+            </p>
+
+            <div class="about-values">
+              <div>
+                <h3>Problem Solver</h3>
+                <p>Clear thinking and strong basics in C and Java.</p>
+              </div>
+              <div>
+                <h3>Web Builder</h3>
+                <p>Clean, mobile-friendly pages with HTML and CSS.</p>
+              </div>
+              <div>
+                <h3>Always Learning</h3>
+                <p>Curious about new tools and better ways to build.</p>
+              </div>
+              <div>
+                <h3>Team Friendly</h3>
+                <p>Happy to collaborate, share ideas, and grow together.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quick-card reveal-up" aria-label="Quick details">
+            <div class="quick-head">
+              <div class="quick-avatar">
+                <img src="assets/archana-profile.jpg" alt="A. Archana">
+              </div>
+              <span class="quick-label">AT A GLANCE</span>
+            </div>
+            <dl class="quick-list">
+              <div><dt>Name</dt><dd>A. Archana</dd></div>
+              <div><dt>Course</dt><dd>B.E. Computer Science &amp; Engineering</dd></div>
+              <div><dt>College</dt><dd>St. Xavier&rsquo;s Catholic College of Engineering</dd></div>
+              <div><dt>Batch</dt><dd>2025 &ndash; 2029 (2nd Year)</dd></div>
+              <div><dt>1st-Year CGPA</dt><dd class="quick-score">8.71 / 10.0</dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer">@archana-tech07</a></dd></div>
+              <div><dt>Status</dt><dd class="quick-open">Open to Internships</dd></div>
+            </dl>
+            <a href="assets/Archana_A_Resume.pdf" class="btn btn-primary btn-block resume-btn" download="Archana_A_Resume.pdf">
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Resume (PDF)
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. MY SKILLS (Clean Tilting White/Arctic Tiles) -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <header class="section-head centered">
+          <div class="section-eyebrow">MY SKILLS</div>
+          <h2 class="section-title word-reveal">What I Can Do</h2>
+          <p class="section-sub">The core languages and web tools I use every day to learn and build projects.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-blue">C</div>
+            <h3>C</h3>
+            <p>Pointers, memory basics, structures, file handling, and clear step-by-step logic.</p>
+            <span class="skill-tag">Core Programming</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-sky"><i class="fa-brands fa-java" aria-hidden="true"></i></div>
+            <h3>Java</h3>
+            <p>Object-oriented programming, classes, inheritance, exceptions, and collections.</p>
+            <span class="skill-tag">OOP &amp; Logic</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-cyan"><i class="fa-brands fa-html5" aria-hidden="true"></i></div>
+            <h3>HTML</h3>
+            <p>Clean, meaningful page structure, accessible forms, and well-organized markup.</p>
+            <span class="skill-tag">Page Structure</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-indigo"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div>
+            <h3>CSS</h3>
+            <p>Responsive layouts with Flexbox and Grid, smooth animations, and clean visual polish.</p>
+            <span class="skill-tag">Design &amp; Layout</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-royal"><i class="fa-brands fa-js" aria-hidden="true"></i></div>
+            <h3>JavaScript</h3>
+            <p>Interactive pages, DOM updates, form checks, and modern ES6+ basics.</p>
+            <span class="skill-tag">Interactivity</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-blue"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
+            <h3>Python</h3>
+            <p>Programming fundamentals and building small applications with Python.</p>
+            <span class="skill-tag">Programming</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-indigo"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+            <h3>Django</h3>
+            <p>Building web applications with Django, templates, routes, and database models.</p>
+            <span class="skill-tag">Backend Development</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-cyan"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+            <h3>Flask</h3>
+            <p>Creating lightweight Python web apps and API endpoints.</p>
+            <span class="skill-tag">Backend Development</span>
+          </article>
+
+          <article class="skill-tile tilt-card reveal-up">
+            <div class="skill-icon icon-sky"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3>Full Stack Development</h3>
+            <p>Developing web projects by connecting frontend interfaces with backend functionality.</p>
+            <span class="skill-tag">Web Development</span>
+          </article>
+        </div>
+
+        <div class="tools-row reveal-up">
+          <span class="tools-title">Also comfortable with</span>
+          <div class="tools-items">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+            <span>Data Structures Basics</span>
+            <span>Responsive Design</span>
+            <span>Problem Solving</span>
+            <span>REST API Basics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. MY JOURNEY (Clean Ascending Timeline) -->
+    <section class="section journey-section" id="journey">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-eyebrow">MY JOURNEY</div>
+          <h2 class="section-title word-reveal">Where My Journey Began</h2>
+          <p class="section-sub">My college studies, workshops, and first steps into real-world building.</p>
+        </header>
+
+        <div class="journey-timeline">
+          <div class="journey-item reveal-up">
+            <div class="journey-dot" aria-hidden="true"></div>
+            <div class="journey-card">
+              <div class="journey-meta">
+                <span class="journey-year">2025 &ndash; 2029</span>
+                <span class="journey-badge">2nd Year &middot; In Progress</span>
+              </div>
+              <h3>B.E. Computer Science and Engineering</h3>
+              <p class="journey-place">St. Xavier&rsquo;s Catholic College of Engineering</p>
+              <p class="journey-desc">
+                Learning core computer science step by step through labs, coding practice, object-oriented design,
+                and college tech events. Earned a <strong>first-year CGPA of 8.71 / 10.0</strong>.
+              </p>
+              <div class="journey-tags">
+                <span>C &amp; Data Structures</span>
+                <span>Java (OOP)</span>
+                <span>Web Technology</span>
+                <span>Discrete Maths</span>
+                <span>Computer Architecture</span>
+                <span>Database Concepts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-item reveal-up">
+            <div class="journey-dot dot-cyan" aria-hidden="true"></div>
+            <div class="journey-card journey-card-compact">
+              <div class="journey-meta">
+                <span class="journey-year">Hands-on Learning</span>
+                <span class="journey-badge">Workshop</span>
+              </div>
+              <h3>Design to Prototype Bootcamp</h3>
+              <p class="journey-desc">
+                Practiced turning simple ideas into wireframes, clean layouts, and working responsive web pages.
+              </p>
+            </div>
+          </div>
+
+          <div class="journey-item reveal-up">
+            <div class="journey-dot dot-light" aria-hidden="true"></div>
+            <div class="journey-card journey-card-compact">
+              <div class="journey-meta">
+                <span class="journey-year">Hackathons</span>
+                <span class="journey-badge">College Events</span>
+              </div>
+              <h3>Mini Hackathon &amp; AI Fake News Detection Hackathon</h3>
+              <p class="journey-desc">
+                Pitched the Smart Attendance Tracker concept and explored machine learning basics for spotting misleading news.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <section class="section journey-section experience-section" id="experience">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-eyebrow">EXPERIENCE</div>
+          <h2 class="section-title word-reveal">Internship Experience</h2>
+          <p class="section-sub">Practical learning and hands-on experience in web development.</p>
+        </header>
+
+        <div class="journey-timeline">
+          <div class="journey-item reveal-up">
+            <div class="journey-dot dot-cyan" aria-hidden="true"></div>
+            <article class="journey-card">
+              <div class="journey-meta">
+                <span class="journey-year">Offline · Thiruvananthapuram</span>
+                <span class="journey-badge">Internship</span>
+              </div>
+              <h3>Full Stack Development Intern</h3>
+              <p class="journey-place"><a href="https://www.linkedin.com/company/agile-infoz/" target="_blank" rel="noopener noreferrer">Agile InfoTech <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+              <p class="journey-desc">
+                Gained practical exposure to full stack development through offline training and hands-on learning.
+              </p>
+              <div class="journey-tags">
+                <span>Full Stack Development</span>
+                <span>Frontend</span>
+                <span>Backend</span>
+                <span>Web Development</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PROJECT UNIVERSE — IMMERSIVE FULL-VIEWPORT DIGITAL EXHIBITION -->
+    <section class="universe-section" id="projects" aria-label="Project Universe">
+      <!-- Exhibition Intro Stage -->
+      <div class="universe-intro">
+        <div class="universe-intro-glow" aria-hidden="true"></div>
+        <div class="container universe-intro-inner">
+          <p class="universe-eyebrow reveal-up">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>MY CREATIVE WORLD</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h2 class="universe-title word-reveal">PROJECT UNIVERSE</h2>
+          <p class="universe-subtitle reveal-up">Every idea has a story. Every project has a purpose.</p>
+
+          <div class="universe-intro-bar reveal-up" aria-hidden="true">
+            <span>03 EXHIBITIONS</span>
+            <span class="u-bar-line"></span>
+            <span>SCROLL TO EXPLORE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Universe Progress HUD -->
+      <div class="universe-hud" id="universe-hud" aria-hidden="true">
+        <div class="hud-inner">
+          <span class="hud-label">EXHIBITION</span>
+          <span class="hud-count" id="universe-count">01 / 03</span>
+          <div class="hud-track"><div class="hud-fill" id="universe-fill"></div></div>
+          <span class="hud-name" id="universe-active-name">StudySync</span>
+        </div>
+      </div>
+
+      <!-- WORLD 01: StudySync (Text LEFT / Angled 3D Live Screen RIGHT) -->
+      <article class="universe-world world-blue" data-world-index="1" data-world-name="StudySync">
+        <div class="world-spotlight" aria-hidden="true"></div>
+        <div class="container world-grid world-grid-right">
+          <div class="world-copy reveal-up">
+            <span class="world-ghost-num" aria-hidden="true">01</span>
+            <div class="world-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>FEATURED EXHIBITION &middot; LIVE WEB</span>
+            </div>
+            <h3 class="world-title">StudySync</h3>
+            <p class="world-desc">
+              A student-friendly website made to keep study notes and resources neat, easy to find, and calm to read.
+            </p>
+            <ul class="world-highlights">
+              <li>Clear layout for academic notes and syllabus</li>
+              <li>Clean, simple design built for focused study</li>
+              <li>Works smoothly on phones and laptops</li>
+            </ul>
+            <div class="world-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <div class="world-actions">
+              <a href="https://archana-tech07.github.io/StudySync/" target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn-glow">
+                <span>Live Demo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              <a href="https://github.com/archana-tech07/StudySync" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>Source Code</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="world-screen-col">
+            <a href="https://archana-tech07.github.io/StudySync/" target="_blank" rel="noopener noreferrer" class="universe-screen screen-right" aria-label="Open StudySync live website">
+              <div class="screen-floor-glow" aria-hidden="true"></div>
+              <div class="screen-chip chip-top">HTML &middot; CSS &middot; JS</div>
+              <div class="screen-chip chip-bottom"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Live Preview</div>
+              <div class="screen-shell">
+                <div class="screen-bar">
+                  <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="screen-url"><i class="fa-solid fa-lock" aria-hidden="true"></i> archana-tech07.github.io/StudySync</span>
+                  <span class="screen-status">ONLINE</span>
+                </div>
+                <div class="screen-view">
+                  <div class="screen-iframe-wrap">
+                    <iframe
+                      src="https://archana-tech07.github.io/StudySync/"
+                      title="StudySync live preview"
+                      loading="lazy"
+                      tabindex="-1"
+                      sandbox="allow-scripts allow-same-origin"
+                    ></iframe>
+                  </div>
+                  <div class="screen-hover-overlay" aria-hidden="true">
+                    <span>Enter Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- WORLD 02: Archana's Store (Angled 3D Live Screen LEFT / Text RIGHT) -->
+      <article class="universe-world world-indigo" data-world-index="2" data-world-name="Archana's Store">
+        <div class="world-spotlight" aria-hidden="true"></div>
+        <div class="container world-grid world-grid-left">
+          <div class="world-screen-col">
+            <a href="https://archana-tech07.github.io/Archana-Store/" target="_blank" rel="noopener noreferrer" class="universe-screen screen-left" aria-label="Open Archana's Store live website">
+              <div class="screen-floor-glow" aria-hidden="true"></div>
+              <div class="screen-chip chip-top"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> E-Commerce UI</div>
+              <div class="screen-chip chip-bottom"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Live Preview</div>
+              <div class="screen-shell">
+                <div class="screen-bar">
+                  <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="screen-url"><i class="fa-solid fa-lock" aria-hidden="true"></i> archana-tech07.github.io/Archana-Store</span>
+                  <span class="screen-status">ONLINE</span>
+                </div>
+                <div class="screen-view">
+                  <div class="screen-iframe-wrap">
+                    <iframe
+                      src="https://archana-tech07.github.io/Archana-Store/"
+                      title="Archana's Store live preview"
+                      loading="lazy"
+                      tabindex="-1"
+                      sandbox="allow-scripts allow-same-origin"
+                    ></iframe>
+                  </div>
+                  <div class="screen-hover-overlay" aria-hidden="true">
+                    <span>Enter Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="world-copy reveal-up">
+            <span class="world-ghost-num" aria-hidden="true">02</span>
+            <div class="world-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>INTERACTIVE EXHIBITION &middot; LIVE WEB</span>
+            </div>
+            <h3 class="world-title">Archana&rsquo;s Store</h3>
+            <p class="world-desc">
+              A responsive online store with product cards, instant search, an Add to Cart button with live count, and a contact popup.
+            </p>
+            <ul class="world-highlights">
+              <li>Quick keyword search across product listings</li>
+              <li>Live cart count updates when adding items</li>
+              <li>Clean contact popup for user messages</li>
+            </ul>
+            <div class="world-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <div class="world-actions">
+              <a href="https://archana-tech07.github.io/Archana-Store/" target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn-glow">
+                <span>Live Demo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              <a href="https://github.com/archana-tech07/Archana-Store" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>Source Code</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- WORLD 03: Smart Attendance Tracker (Panoramic Centered Console) -->
+      <article class="universe-world world-cyan" data-world-index="3" data-world-name="Smart Attendance Tracker">
+        <div class="world-spotlight" aria-hidden="true"></div>
+        <div class="container world-panoramic">
+          <div class="world-copy world-copy-center reveal-up">
+            <span class="world-ghost-num num-center" aria-hidden="true">03</span>
+            <div class="world-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>CONCEPT EXHIBITION &middot; MINI HACKATHON IDEA</span>
+            </div>
+            <h3 class="world-title">Smart Attendance Tracker</h3>
+            <p class="world-desc">
+              A mini hackathon idea built to cut down manual attendance work, discourage proxy entries, and improve accuracy.
+            </p>
+          </div>
+
+          <div class="universe-console reveal-up">
+            <div class="console-header">
+              <span class="console-note"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> CONCEPT ARCHITECTURE &middot; NO LIVE SCREENSHOT YET</span>
+              <span class="console-event">SXCCE Mini Hackathon</span>
+            </div>
+            <div class="console-stages" aria-hidden="true">
+              <div class="c-stage">
+                <span class="c-idx">01</span>
+                <i class="fa-solid fa-clipboard-list"></i>
+                <strong>Replace Manual Work</strong>
+                <p>Simple flow designed to replace paper registers</p>
+              </div>
+              <div class="c-beam"></div>
+              <div class="c-stage c-stage-focus">
+                <span class="c-idx">02</span>
+                <i class="fa-solid fa-shield-halved"></i>
+                <strong>Discourage Proxies</strong>
+                <p>Thoughtful checks to help stop proxy attendance</p>
+              </div>
+              <div class="c-beam"></div>
+              <div class="c-stage">
+                <span class="c-idx">03</span>
+                <i class="fa-solid fa-chart-column"></i>
+                <strong>Improve Accuracy</strong>
+                <p>Pitched at the college mini hackathon</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="world-panoramic-foot reveal-up">
+            <div class="world-tags">
+              <span>Concept Design</span><span>Java / C Logic</span><span>Web UI</span>
+            </div>
+            <button type="button" class="btn btn-primary hero-btn-glow project-modal-trigger" data-project="attendance">
+              <span>Read Full Case Concept</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Additional Software Projects -->
+    <section class="additional-projects section" aria-label="More software projects">
+      <div class="container">
+        <header class="section-head centered">
+          <div class="section-eyebrow">MORE BUILDS</div>
+          <h2 class="section-title word-reveal">Other Projects</h2>
+          <p class="section-sub">A few more applications I have worked on while learning and building.</p>
+        </header>
+        <div class="additional-project-grid">
+          <article class="additional-project-card reveal-up">
+            <span class="additional-project-number">04</span>
+            <div class="additional-project-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <h3>Nova AI Chatbot</h3>
+            <p>A Flask-based AI chatbot with a web interface, conversation history, and a Gemini API integration.</p>
+            <div class="world-tags"><span>Python</span><span>Flask</span><span>Gemini API</span><span>JavaScript</span></div>
+            <a class="btn btn-outline" href="https://github.com/archana-tech07/Nova-AI-Chatbot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Source Code</span></a>
+          </article>
+          <article class="additional-project-card reveal-up">
+            <span class="additional-project-number">05</span>
+            <div class="additional-project-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
+            <h3>Briefly AI – Text Summarizer</h3>
+            <p>A web app that summarizes pasted text or uploaded text-based PDFs and extracts key points.</p>
+            <div class="world-tags"><span>Python</span><span>Flask</span><span>Gemini API</span><span>pypdf</span></div>
+            <a class="btn btn-outline" href="https://github.com/archana-tech07/Briefly-AI" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Source Code</span></a>
+          </article>
+          <article class="additional-project-card reveal-up">
+            <span class="additional-project-number">06</span>
+            <div class="additional-project-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+            <h3>PetitionTrack</h3>
+            <p>A Django-based petition management project with a form for citizens to submit requests by category.</p>
+            <div class="world-tags"><span>Python</span><span>Django</span><span>SQLite</span><span>HTML</span></div>
+            <a class="btn btn-outline" href="https://github.com/archana-tech07/PetitionTrack" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Source Code</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. ACHIEVEMENT MOUNTAIN — CINEMATIC AWARD SHOWCASE -->
+    <section class="ach-mountain-section" id="achievements" aria-label="My Achievements">
+      <!-- Atmospheric Snowy Mountain & Explorer Backdrop -->
+      <div class="ach-backdrop" aria-hidden="true">
+        <img src="assets/achievement-mountain.svg" alt="" class="ach-bg-img">
+        <div class="ach-bg-vignette"></div>
+      </div>
+
+      <!-- Subtle Vertical Side Motto matching Reference -->
+      <div class="ach-side-motto" aria-hidden="true">DREAM &middot; LEARN &middot; ACHIEVE</div>
+
+      <div class="container ach-container">
+        <header class="ach-header">
+          <div class="ach-eyebrow reveal-up">
+            <span>MY ACHIEVEMENTS</span>
+            <span class="ach-rule" aria-hidden="true"></span>
+          </div>
+          <h2 class="ach-title word-reveal">Small Wins. <span class="ach-title-accent">Big Lessons.</span></h2>
+          <p class="ach-subtitle reveal-up">Moments that helped me grow, build confidence, and keep learning.</p>
+        </header>
+
+        <div class="ach-stage-grid">
+          <!-- LEFT: Translucent Glass Award Panels (All 5 Real Achievements) -->
+          <div class="ach-panels">
+            <article class="ach-glass-panel panel-gold reveal-up">
+              <div class="ach-panel-head">
+                <div class="ach-hex-badge hex-gold" aria-hidden="true">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <span class="ach-panel-num">01</span>
+              </div>
+              <span class="ach-panel-tag">Academic Merit</span>
+              <h3>First-Year Academic Distinction</h3>
+              <p>Scored an <strong>8.71 CGPA</strong> in the first year of Computer Science and Engineering at SXCCE.</p>
+              <i class="fa-solid fa-award ach-laurel" aria-hidden="true"></i>
+            </article>
+
+            <article class="ach-glass-panel panel-cyan reveal-up">
+              <div class="ach-panel-head">
+                <div class="ach-hex-badge hex-cyan" aria-hidden="true">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="ach-panel-num">02</span>
+              </div>
+              <span class="ach-panel-tag">Mini Hackathon</span>
+              <h3>Smart Attendance Tracker Pitch</h3>
+              <p>Shared a practical system idea to simplify classroom attendance and reduce proxy entries.</p>
+              <i class="fa-solid fa-award ach-laurel" aria-hidden="true"></i>
+            </article>
+
+            <article class="ach-glass-panel panel-violet reveal-up">
+              <div class="ach-panel-head">
+                <div class="ach-hex-badge hex-violet" aria-hidden="true">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="ach-panel-num">03</span>
+              </div>
+              <span class="ach-panel-tag">AI Hackathon</span>
+              <h3>AI Fake News Detection Hackathon</h3>
+              <p>Learned how text features and machine learning ideas help spot misleading news articles.</p>
+              <i class="fa-solid fa-award ach-laurel" aria-hidden="true"></i>
+            </article>
+
+            <article class="ach-glass-panel panel-blue reveal-up">
+              <div class="ach-panel-head">
+                <div class="ach-hex-badge hex-blue" aria-hidden="true">
+                  <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <span class="ach-panel-num">04</span>
+              </div>
+              <span class="ach-panel-tag">Bootcamp</span>
+              <h3>Design to Prototype Bootcamp</h3>
+              <p>Explored wireframing, clean page layouts, and turning design sketches into real websites.</p>
+              <i class="fa-solid fa-award ach-laurel" aria-hidden="true"></i>
+            </article>
+
+            <article class="ach-glass-panel panel-green reveal-up">
+              <div class="ach-panel-head">
+                <div class="ach-hex-badge hex-green" aria-hidden="true">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <span class="ach-panel-num">05</span>
+              </div>
+              <span class="ach-panel-tag">YUVA Hackathon</span>
+              <h3>Tree Survival, Not Just Plantation</h3>
+              <p>Hackathon project focused on encouraging long-term tree survival, not just planting trees.</p>
+              <i class="fa-solid fa-award ach-laurel" aria-hidden="true"></i>
+            </article>
+          </div>
+
+          <!-- RIGHT: Sculpted 3D Golden Trophy on the Mountain Peak -->
+          <div class="ach-trophy-col" aria-hidden="true">
+            <div class="trophy-stage" id="trophy-stage">
+              <div class="trophy-aura"></div>
+              <span class="trophy-spark ts-1"></span>
+              <span class="trophy-spark ts-2"></span>
+              <span class="trophy-spark ts-3"></span>
+              <span class="trophy-spark ts-4"></span>
+              <span class="trophy-spark ts-5"></span>
+
+              <!-- Animated Orbital Rings around the Trophy -->
+              <svg class="trophy-orbits" viewBox="0 0 420 220" fill="none">
+                <defs>
+                  <linearGradient id="tOrbitCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                    <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.95"/>
+                    <stop offset="75%" stop-color="#ffffff" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="tOrbitGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#fde68a" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="210" cy="126" rx="164" ry="44" stroke="url(#tOrbitCyan)" stroke-width="3" transform="rotate(-11 210 126)"/>
+                <ellipse cx="210" cy="96" rx="126" ry="30" stroke="url(#tOrbitGold)" stroke-width="2" transform="rotate(14 210 96)"/>
+              </svg>
+
+              <!-- Metallic 3D Golden Trophy Illustration -->
+              <svg class="trophy-svg" viewBox="0 0 320 380" fill="none" role="img" aria-label="Golden Trophy">
+                <defs>
+                  <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#92400e"/>
+                    <stop offset="22%" stop-color="#f59e0b"/>
+                    <stop offset="42%" stop-color="#fef08a"/>
+                    <stop offset="54%" stop-color="#fffbeb"/>
+                    <stop offset="72%" stop-color="#d97706"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                  </linearGradient>
+                  <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#451a03"/>
+                    <stop offset="45%" stop-color="#b45309"/>
+                    <stop offset="68%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#451a03"/>
+                  </linearGradient>
+                  <linearGradient id="plinthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0b132b"/>
+                    <stop offset="35%" stop-color="#222a42"/>
+                    <stop offset="55%" stop-color="#353f5e"/>
+                    <stop offset="100%" stop-color="#070c1a"/>
+                  </linearGradient>
+                  <radialGradient id="cupTop" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fef3c7"/>
+                    <stop offset="65%" stop-color="#92400e"/>
+                    <stop offset="100%" stop-color="#451a03"/>
+                  </radialGradient>
+                  <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="48%" stop-color="#fef08a"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                  </linearGradient>
+                  <filter id="tDrop" x="-30%" y="-20%" width="160%" height="150%">
+                    <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#020817" flood-opacity="0.72"/>
+                  </filter>
+                  <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="5" result="sb"/>
+                    <feMerge><feMergeNode in="sb"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                <g filter="url(#tDrop)">
+                  <!-- Left Handle -->
+                  <path d="M84,78 C28,74 22,148 76,178 C90,185 104,186 112,184" stroke="url(#goldBody)" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <path d="M84,82 C36,78 30,142 78,170" stroke="#fffbeb" stroke-width="3" stroke-linecap="round" opacity="0.65" fill="none"/>
+
+                  <!-- Right Handle -->
+                  <path d="M236,78 C292,74 298,148 244,178 C230,185 216,186 208,184" stroke="url(#goldBody)" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <path d="M236,82 C284,78 290,142 242,170" stroke="#fffbeb" stroke-width="3" stroke-linecap="round" opacity="0.55" fill="none"/>
+
+                  <!-- Main Trophy Cup Bowl -->
+                  <path d="M74,56 L246,56 C244,142 222,202 160,214 C98,202 76,142 74,56 Z" fill="url(#goldBody)"/>
+                  <!-- Rim & Inner Bowl Depth -->
+                  <ellipse cx="160" cy="56" rx="86" ry="15" fill="url(#cupTop)" stroke="#fde68a" stroke-width="4"/>
+                  <!-- Glossy Vertical Specular Reflection -->
+                  <path d="M126,72 C125,134 132,176 146,198" stroke="#fffbeb" stroke-width="10" stroke-linecap="round" opacity="0.46"/>
+                  <path d="M104,76 C104,120 110,152 120,174" stroke="#fef08a" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+
+                  <!-- Sculpted Glowing Center Star -->
+                  <g filter="url(#starGlow)">
+                    <polygon points="160,92 172,120 202,122 179,141 186,170 160,154 134,170 141,141 118,122 148,120" fill="url(#starGrad)" stroke="#b45309" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Stem & Sculpted Rings -->
+                  <ellipse cx="160" cy="216" rx="34" ry="8" fill="url(#goldDark)"/>
+                  <path d="M142,218 L178,218 L170,270 L150,270 Z" fill="url(#goldBody)"/>
+                  <ellipse cx="160" cy="242" rx="22" ry="6" fill="#fef08a" opacity="0.82"/>
+                  <path d="M128,270 L192,270 L204,292 L116,292 Z" fill="url(#goldBody)"/>
+                  <ellipse cx="160" cy="292" rx="46" ry="8" fill="#fef08a" opacity="0.55"/>
+
+                  <!-- Premium Dark Marble & Gold Trim Base Plinth -->
+                  <path d="M102,294 L218,294 L228,342 L92,342 Z" fill="url(#plinthGrad)" stroke="#d97706" stroke-width="2"/>
+                  <rect x="114" y="306" width="92" height="24" rx="3" fill="url(#goldBody)" stroke="#78350f" stroke-width="1"/>
+                  <path d="M84,342 L236,342 L242,356 L78,356 Z" fill="url(#plinthGrad)" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45"/>
+                </g>
+              </svg>
+
+              <div class="trophy-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: Sleek Horizontal Glass Highlights Bar (Strictly Verified Data Only) -->
+        <div class="ach-bottom-bar reveal-up">
+          <div class="ach-stat">
+            <span class="ach-stat-icon icon-blue"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+            <div>
+              <strong>5</strong>
+              <span>Achievements</span>
+            </div>
+          </div>
+
+          <span class="ach-stat-sep" aria-hidden="true"></span>
+
+          <div class="ach-stat">
+            <span class="ach-stat-icon icon-gold"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <div>
+              <strong>3</strong>
+              <span>Hackathons</span>
+            </div>
+          </div>
+
+          <span class="ach-stat-sep" aria-hidden="true"></span>
+
+          <div class="ach-stat">
+            <span class="ach-stat-icon icon-cyan"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+            <div>
+              <strong>8.71</strong>
+              <span>1st-Year CGPA</span>
+            </div>
+          </div>
+
+          <span class="ach-keep-growing">Keep Growing&hellip;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <header class="section-head centered">
+          <div class="section-eyebrow">CONTACT</div>
+          <h2 class="section-title word-reveal">Have an Idea? Let&rsquo;s Build Something.</h2>
+          <p class="section-sub">I&rsquo;m open to internships, friendly collaborations, and good conversations about tech.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-links reveal-up">
+            <a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <div>
+                <h3>GitHub</h3>
+                <p>github.com/archana-tech07</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square item-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/archana-a-6281b3386" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              <div>
+                <h3>LinkedIn</h3>
+                <p>linkedin.com/in/archana-a-6281b3386</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square item-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="mailto:archanaayyappan2007@gmail.com" class="contact-item">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <div>
+                <h3>Email</h3>
+                <p>archanaayyappan2007@gmail.com</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square item-arrow" aria-hidden="true"></i>
+            </a>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div>
+                <h3>College</h3>
+                <p>St. Xavier&rsquo;s Catholic College of Engineering, Nagercoil</p>
+              </div>
+            </div>
+
+            <a href="assets/Archana_A_Resume.pdf" class="btn btn-primary btn-block resume-btn" download="Archana_A_Resume.pdf">
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download My Resume (PDF)
+            </a>
+          </div>
+
+          <div class="contact-form-wrap reveal-up">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Write your name" autocomplete="name" aria-describedby="name-error" required>
+                <span class="error-msg" id="name-error">Please enter your name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error" required>
+                <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject (Optional)</label>
+                <input type="text" id="subject" name="subject" placeholder="What would you like to talk about?">
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Hi Archana, I wanted to say hello..." aria-describedby="message-error" required></textarea>
+                <span class="error-msg" id="message-error">Please write a short message.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+
+            <div class="form-success-toast" id="form-success-toast" role="alert" aria-live="polite">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div>
+                <strong>Message checked!</strong>
+                <p>This static portfolio does not have a live mail service connected yet. Add Formspree or EmailJS to receive emails directly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <span class="modal-category" id="modal-category">Project</span>
+      <h3 class="modal-title" id="modal-title">Project Title</h3>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modal-github-link">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <circle stroke="rgba(255, 255, 255, 0.16)" stroke-width="2" fill="transparent" r="21" cx="24" cy="24"/>
+      <circle id="progress-fill" stroke="#38bdf8" stroke-width="2" fill="transparent" r="21" cx="24" cy="24"/>
+    </svg>
+    <i class="fa-solid fa-arrow-up back-to-top-icon" aria-hidden="true"></i>
+  </button>
+
+  <!-- Simple Elegant Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <a href="#home" class="nav-brand">
+        <span class="brand-mark">A.</span> <span class="brand-name">Archana</span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="https://github.com/archana-tech07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/archana-a-6281b3386" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="mailto:archanaayyappan2007@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> A. Archana &middot; Learning Today. Building Tomorrow.</p>
+      <span>St. Xavier&rsquo;s Catholic College of Engineering</span>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- 3D Snowy Mountain World -->
+  <script type="module" src="three-scene.js"></script>
+
+  <!-- Animations & Interactions -->
+  <script src="script.js?v=ach1" defer></script>
+</body>
+</html>

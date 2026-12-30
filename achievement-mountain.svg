@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="amSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020817"/>
+      <stop offset="38%" stop-color="#07193c"/>
+      <stop offset="72%" stop-color="#0f3574"/>
+      <stop offset="100%" stop-color="#05132e"/>
+    </linearGradient>
+
+    <radialGradient id="amGoldAura" cx="79%" cy="38%" r="34%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.46"/>
+      <stop offset="32%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="68%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#07193c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amBlueMist" cx="32%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#020817" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="amSnowLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f7ff"/>
+      <stop offset="55%" stop-color="#9ec5ef"/>
+      <stop offset="100%" stop-color="#36629f"/>
+    </linearGradient>
+
+    <linearGradient id="amSnowGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="45%" stop-color="#9ec5ef"/>
+      <stop offset="100%" stop-color="#224a84"/>
+    </linearGradient>
+
+    <linearGradient id="amRockDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06142e"/>
+      <stop offset="100%" stop-color="#112b58"/>
+    </linearGradient>
+
+    <linearGradient id="amPedestal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f4175"/>
+      <stop offset="35%" stop-color="#0d234a"/>
+      <stop offset="100%" stop-color="#040d21"/>
+    </linearGradient>
+
+    <linearGradient id="amTrailCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <linearGradient id="amTrailGold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="amGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky & Atmospheric Halos -->
+  <rect width="1600" height="900" fill="url(#amSky)"/>
+  <rect width="1600" height="900" fill="url(#amGoldAura)"/>
+  <rect width="1600" height="900" fill="url(#amBlueMist)"/>
+
+  <!-- Delicate Stars -->
+  <g fill="#f0f7ff">
+    <circle cx="120" cy="95" r="1.2" opacity="0.5"/>
+    <circle cx="310" cy="145" r="1.0" opacity="0.35"/>
+    <circle cx="520" cy="70" r="1.4" opacity="0.55"/>
+    <circle cx="710" cy="128" r="1.1" opacity="0.4"/>
+    <circle cx="940" cy="82" r="1.3" opacity="0.5"/>
+    <circle cx="1120" cy="135" r="1.1" opacity="0.42"/>
+    <circle cx="1430" cy="98" r="1.4" opacity="0.48"/>
+    <circle cx="1510" cy="210" r="1.0" opacity="0.38"/>
+  </g>
+
+  <!-- Distant Atmospheric Mountain Range -->
+  <g opacity="0.62">
+    <polygon points="0,710 155,580 285,638 430,520 595,642 750,562 930,680 1090,468 1245,565 1420,445 1600,560 1600,900 0,900" fill="#0d2856"/>
+    <polygon points="430,520 495,595 595,642 465,650 385,610" fill="#7cb2e8" opacity="0.38"/>
+    <polygon points="1090,468 1152,532 1245,565 1120,575 1045,550" fill="url(#amSnowLight)" opacity="0.52"/>
+    <polygon points="1420,445 1500,522 1600,560 1445,595 1350,545" fill="url(#amSnowGold)" opacity="0.48"/>
+  </g>
+
+  <!-- Soft Rolling Valley Mist -->
+  <ellipse cx="420" cy="720" rx="540" ry="88" fill="#1e4d8f" opacity="0.28"/>
+  <ellipse cx="1140" cy="650" rx="460" ry="96" fill="#3b78ba" opacity="0.24"/>
+
+  <!-- Dramatic Midground Peak Behind Trophy Pedestal -->
+  <g>
+    <polygon points="790,820 1010,510 1120,382 1228,488 1365,640 1600,760 1600,900 720,900" fill="url(#amRockDark)"/>
+    <polygon points="1120,382 1180,465 1228,488 1150,550 1070,505" fill="url(#amSnowGold)" opacity="0.9"/>
+    <polygon points="1010,510 1120,382 1070,505 975,600 885,650" fill="url(#amSnowLight)" opacity="0.72"/>
+  </g>
+
+  <!-- Trophy Technical Halo Circles behind Summit -->
+  <g transform="translate(1265, 325)" fill="none" opacity="0.42">
+    <circle r="215" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="10 14"/>
+    <circle r="172" stroke="#bae6fd" stroke-width="1" opacity="0.65"/>
+    <circle r="134" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 10" opacity="0.6"/>
+  </g>
+
+  <!-- Dramatic Rocky Trophy Pedestal Peak (Right) -->
+  <g>
+    <polygon points="990,900 1068,690 1125,585 1175,556 1358,556 1425,595 1515,720 1600,820 1600,900" fill="url(#amPedestal)"/>
+    <!-- Faceted Snow & Cyan Crystal Rim Highlights -->
+    <polygon points="1125,585 1175,556 1358,556 1412,592 1295,602 1170,598" fill="#d9ecff" opacity="0.58"/>
+    <polygon points="1068,690 1125,585 1170,598 1138,708" fill="#38bdf8" opacity="0.22"/>
+    <polygon points="1358,556 1425,595 1475,705 1378,660" fill="#fbbf24" opacity="0.16"/>
+    <!-- Subtle Cyan Ice Crystal Shards on Lower Right Rock -->
+    <polygon points="1360,720 1388,658 1408,728" fill="#38bdf8" opacity="0.55"/>
+    <polygon points="1408,742 1435,688 1455,752" fill="#7dd3fc" opacity="0.48"/>
+  </g>
+
+  <!-- Glowing Curved Blue & Golden Light Trails sweeping up toward the Trophy -->
+  <g filter="url(#amGlow)">
+    <path d="M580,860 C820,810 1040,740 1205,640 C1385,530 1445,425 1345,355" fill="none" stroke="url(#amTrailCyan)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M680,880 C920,825 1165,715 1320,575 C1440,468 1420,390 1330,335" fill="none" stroke="url(#amTrailGold)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Explorer Ridge (Center-Bottom) -->
+  <g>
+    <polygon points="560,900 725,775 885,742 1035,768 1155,835 1235,900" fill="#05132e"/>
+    <polygon points="725,775 885,742 1035,768 910,778 780,788" fill="#89bce8" opacity="0.35"/>
+  </g>
+
+  <!-- Lone Explorer Silhouette Standing on the Ridge looking up at the Trophy -->
+  <g transform="translate(892, 636)">
+    <!-- Ground Contact Shadow -->
+    <ellipse cx="0" cy="110" rx="22" ry="5" fill="#020817" opacity="0.72"/>
+    <!-- Legs -->
+    <rect x="-10" y="64" width="8" height="44" rx="4" fill="#0b1f44"/>
+    <rect x="2" y="64" width="8" height="44" rx="4" fill="#0b1f44"/>
+    <!-- Backpack -->
+    <rect x="-16" y="28" width="12" height="30" rx="4" fill="#173464"/>
+    <!-- Jacket Torso -->
+    <path d="M-12,24 Q0,18 14,24 L16,66 Q0,70 -14,66 Z" fill="#0f2957"/>
+    <!-- Cyan Rim Highlight facing Trophy (Right Side) -->
+    <path d="M9,24 Q14,44 15,65" fill="none" stroke="#7dd3fc" stroke-width="2" opacity="0.78"/>
+    <!-- Head -->
+    <circle cx="2" cy="10" r="10" fill="#0f2957"/>
+    <path d="M8,3 Q13,9 9,16" fill="none" stroke="#fde68a" stroke-width="1.6" opacity="0.8"/>
+  </g>
+</svg>

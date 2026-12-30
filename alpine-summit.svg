@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <!-- Deep Alpine Zenith to Sunlit Horizon Sky -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05173B"/>
+      <stop offset="32%" stop-color="#0C3174"/>
+      <stop offset="62%" stop-color="#1E62C4"/>
+      <stop offset="86%" stop-color="#69B1F2"/>
+      <stop offset="100%" stop-color="#DCEEFF"/>
+    </linearGradient>
+
+    <!-- Warm Golden Sunrise Glow behind Summit -->
+    <radialGradient id="sunGlow" cx="76%" cy="54%" r="34%">
+      <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#FFD07F" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#FF9F5A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1E62C4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft Cyan Atmospheric Haze -->
+    <radialGradient id="iceHaze" cx="50%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#EBF5FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0C3174" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Iridescent Spectrum Trail Ribbon -->
+    <linearGradient id="ribbonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="28%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="78%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Distant Mountain Facets -->
+    <linearGradient id="farMtnLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#76A8DE"/>
+      <stop offset="100%" stop-color="#BBD9F5"/>
+    </linearGradient>
+    <linearGradient id="farMtnRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9BC2E8"/>
+      <stop offset="100%" stop-color="#DCEEFF"/>
+    </linearGradient>
+
+    <!-- Main Hero Peak Rock & Snow -->
+    <linearGradient id="rockShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D254C"/>
+      <stop offset="100%" stop-color="#1B3F75"/>
+    </linearGradient>
+    <linearGradient id="rockMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4680"/>
+      <stop offset="100%" stop-color="#3568AA"/>
+    </linearGradient>
+    <linearGradient id="snowLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E6F2FC"/>
+      <stop offset="100%" stop-color="#C3DCF4"/>
+    </linearGradient>
+    <linearGradient id="snowSunlit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="55%" stop-color="#F6F2EA"/>
+      <stop offset="100%" stop-color="#CFE1F5"/>
+    </linearGradient>
+    <linearGradient id="snowGround" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9ECFC"/>
+      <stop offset="48%" stop-color="#EEF6FD"/>
+      <stop offset="100%" stop-color="#F4F9FF"/>
+    </linearGradient>
+
+    <!-- 3D Glossy Cube Gradients -->
+    <linearGradient id="cubeC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0252A8"/>
+    </linearGradient>
+    <linearGradient id="cubeJava" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="cubeCSS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="cubeJS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+    <linearGradient id="cubeShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ribbonBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cubeShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#071B3E" flood-opacity="0.45"/>
+    </filter>
+    <linearGradient id="penNibGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="48%" stop-color="#CBD5E1"/>
+      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="orbGrad" x1="20%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#93C5FD"/>
+      <stop offset="72%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Sky Background & Sunrise Glow -->
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+  <rect width="1600" height="900" fill="url(#sunGlow)"/>
+  <rect width="1600" height="900" fill="url(#iceHaze)"/>
+
+  <!-- Delicate Cirrus Clouds -->
+  <g opacity="0.22" fill="#FFFFFF">
+    <path d="M90 190 Q260 155 440 192 Q610 175 760 205 Q580 218 400 204 Q220 216 90 190 Z"/>
+    <path d="M620 120 Q790 95 960 126 Q1130 112 1280 135 Q1110 144 920 134 Q750 142 620 120 Z"/>
+    <path d="M1080 240 Q1260 210 1480 248 Q1560 242 1600 255 L1600 278 Q1380 264 1220 270 Q1140 262 1080 240 Z"/>
+  </g>
+
+  <!-- Subtle Crisp Stars in Upper Zenith -->
+  <g fill="#FFFFFF">
+    <circle cx="135" cy="84" r="1.4" opacity="0.55"/>
+    <circle cx="290" cy="142" r="1.1" opacity="0.4"/>
+    <circle cx="465" cy="68" r="1.6" opacity="0.6"/>
+    <circle cx="615" cy="165" r="1.0" opacity="0.35"/>
+    <circle cx="88" cy="240" r="1.2" opacity="0.35"/>
+    <circle cx="775" cy="82" r="1.3" opacity="0.45"/>
+    <circle cx="945" cy="64" r="1.5" opacity="0.5"/>
+    <circle cx="1165" cy="96" r="1.1" opacity="0.38"/>
+    <circle cx="1380" cy="118" r="1.2" opacity="0.3"/>
+  </g>
+
+  <!-- 2. Distant Horizon Mountain Silhouettes -->
+  <g opacity="0.72">
+    <polygon points="0,685 110,585 215,640 345,548 485,638 615,590 780,710 0,760" fill="url(#farMtnLeft)"/>
+    <polygon points="110,585 162,625 215,640 142,670 60,670" fill="#E8F4FF" opacity="0.55"/>
+    <polygon points="345,548 408,608 485,638 395,650 322,630" fill="#FFFFFF" opacity="0.52"/>
+  </g>
+  <g opacity="0.78">
+    <polygon points="1220,665 1350,538 1455,592 1560,515 1600,545 1600,760 1200,760" fill="url(#farMtnRight)"/>
+    <polygon points="1350,538 1408,582 1455,592 1390,625 1300,635" fill="#FFF7EA" opacity="0.65"/>
+    <polygon points="1560,515 1600,545 1600,605 1510,598" fill="#FFF2D6" opacity="0.6"/>
+  </g>
+
+  <!-- Atmospheric Mist Band -->
+  <ellipse cx="1090" cy="610" rx="560" ry="95" fill="#E6F3FF" opacity="0.38"/>
+  <ellipse cx="320" cy="690" rx="460" ry="70" fill="#DCEEFF" opacity="0.48"/>
+
+  <!-- 3. Crowning Architectural Framing & Floating Coding Monument behind Summit -->
+  <g opacity="0.65" stroke="#E2EEFA" stroke-width="4" fill="none">
+    <rect x="930" y="295" width="145" height="175" rx="4"/>
+    <rect x="1092" y="258" width="175" height="185" rx="4"/>
+    <rect x="1285" y="318" width="115" height="150" rx="4"/>
+  </g>
+
+  <!-- Floating Iridescent Sphere (right side of summit) -->
+  <circle cx="1378" cy="285" r="24" fill="url(#orbGrad)" filter="url(#cubeShadow)"/>
+  <ellipse cx="1370" cy="276" rx="8" ry="5" fill="#FFFFFF" opacity="0.65" transform="rotate(-25 1370 276)"/>
+
+  <!-- Code Bezier Arc & Minimal Stylus Nib Monument crowning the peak -->
+  <g transform="translate(1152, 198)" filter="url(#cubeShadow)">
+    <!-- Bezier curve arc echoing creative precision -->
+    <path d="M-98,18 Q0,-46 98,18" fill="none" stroke="#E8F4FF" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-106" y="10" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#0C3174" stroke-width="2"/>
+    <rect x="92" y="10" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#0C3174" stroke-width="2"/>
+    <circle cx="0" cy="-14" r="7" fill="#FFD07F" stroke="#0C3174" stroke-width="2"/>
+    <!-- Metallic Nib / Monument Spire -->
+    <path d="M0,-2 L30,78 L18,142 L-18,142 L-30,78 Z" fill="url(#penNibGrad)" stroke="#0D254C" stroke-width="2.5"/>
+    <line x1="0" y1="2" x2="0" y2="72" stroke="#0D254C" stroke-width="3"/>
+    <circle cx="0" cy="76" r="8" fill="#0D254C"/>
+    <rect x="-24" y="138" width="48" height="14" rx="3" fill="#1E4680"/>
+  </g>
+
+  <!-- 4. Sculpted 3D Glossy Coding Cubes crowning the Summit -->
+  <!-- C Cube -->
+  <g transform="translate(972, 316) rotate(-10)" filter="url(#cubeShadow)">
+    <rect width="112" height="112" rx="24" fill="url(#cubeC)" stroke="#7DD3FC" stroke-width="2.5"/>
+    <rect x="6" y="6" width="100" height="54" rx="18" fill="url(#cubeShine)"/>
+    <text x="56" y="75" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="58" font-weight="800" fill="#FFFFFF">C</text>
+  </g>
+
+  <!-- Java Cube -->
+  <g transform="translate(1196, 310) rotate(9)" filter="url(#cubeShadow)">
+    <rect width="98" height="98" rx="21" fill="url(#cubeJava)" stroke="#FED7AA" stroke-width="2.5"/>
+    <rect x="5" y="5" width="88" height="46" rx="16" fill="url(#cubeShine)"/>
+    <text x="49" y="63" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">Java</text>
+  </g>
+
+  <!-- HTML/CSS Cube -->
+  <g transform="translate(1108, 396) rotate(-5)" filter="url(#cubeShadow)">
+    <rect width="90" height="90" rx="20" fill="url(#cubeCSS)" stroke="#D8B4FE" stroke-width="2.5"/>
+    <rect x="5" y="5" width="80" height="42" rx="15" fill="url(#cubeShine)"/>
+    <text x="45" y="57" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="25" font-weight="700" fill="#FFFFFF">&lt;/&gt;</text>
+  </g>
+
+  <!-- JS Cube -->
+  <g transform="translate(1224, 412) rotate(6)" filter="url(#cubeShadow)">
+    <rect width="78" height="78" rx="18" fill="url(#cubeJS)" stroke="#C7D2FE" stroke-width="2.2"/>
+    <rect x="4" y="4" width="70" height="36" rx="14" fill="url(#cubeShine)"/>
+    <text x="39" y="51" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">JS</text>
+  </g>
+
+  <!-- 3D Glossy Cursor Arrow leaning near peak -->
+  <g transform="translate(1312, 378) rotate(-14)" filter="url(#cubeShadow)">
+    <path d="M0,0 L78,44 L44,54 L58,88 L42,95 L28,61 L8,80 Z" fill="#FFF7EB" stroke="#0D254C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M6,10 L62,42 L38,49 Z" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- 5. Main Hero Snow-Capped Rocky Summit Peak -->
+  <g>
+    <!-- Primary Peak Mass (Shadow Left Side) -->
+    <polygon points="560,820 795,565 895,468 970,398 1045,428 1110,378 1225,418 1345,462 1495,620 1600,715 1600,900 480,900" fill="url(#rockShadow)"/>
+
+    <!-- Mid-tone Ridge Facets -->
+    <polygon points="970,398 1045,428 1110,378 1175,475 1040,565 895,530" fill="url(#rockMid)"/>
+    <polygon points="795,565 895,468 940,545 845,675 680,745" fill="#163669"/>
+    <polygon points="1225,418 1345,462 1495,620 1320,665 1190,540" fill="#2A5894"/>
+
+    <!-- Dramatic Snow Caps (Left Cool Snow) -->
+    <polygon points="970,398 1045,428 1110,378 1142,462 1068,498 1020,468 975,512 912,480" fill="url(#snowLight)"/>
+    <polygon points="795,565 895,468 942,518 892,555 832,598 760,640" fill="#EAF4FE"/>
+    <polygon points="645,705 785,612 872,645 775,718 655,765" fill="#DCEEFF"/>
+
+    <!-- Warm Sunlit Snow Caps (Right Peak Shoulder) -->
+    <polygon points="1110,378 1225,418 1345,462 1425,548 1318,545 1265,498 1192,518 1142,462" fill="url(#snowSunlit)"/>
+    <polygon points="1345,462 1495,620 1600,715 1600,785 1375,670 1280,585" fill="url(#snowSunlit)"/>
+
+    <!-- Foreground Snow Slope Sweeping Across Bottom -->
+    <path d="M0,742 Q260,692 540,748 Q830,804 1140,722 Q1390,655 1600,708 L1600,900 L0,900 Z" fill="url(#snowGround)"/>
+    <path d="M0,792 Q320,750 640,802 Q960,852 1320,775 Q1480,742 1600,758 L1600,900 L0,900 Z" fill="#FFFFFF" opacity="0.65"/>
+
+    <!-- Subtle Cool Snow Shadow Contours -->
+    <path d="M540,748 Q710,720 845,678 Q940,650 1015,612 Q1080,578 1145,515 L1255,550 Q1165,640 1075,698 Q965,766 805,804 Z" fill="#CFE4F8" opacity="0.58"/>
+  </g>
+
+  <!-- 6. Winding Iridescent Spectrum Ribbon Trail up the Mountain -->
+  <g filter="url(#ribbonBlur)" opacity="0.9">
+    <path d="M905,900 C950,842 1030,816 1058,768 C1086,720 1002,692 1042,642 C1082,592 1175,576 1152,535 C1136,506 1085,498 1098,468"
+          fill="none" stroke="url(#ribbonGrad)" stroke-width="20" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <path d="M905,900 C950,842 1030,816 1058,768 C1086,720 1002,692 1042,642 C1082,592 1175,576 1152,535 C1136,506 1085,498 1098,468"
+        fill="none" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M905,900 C950,842 1030,816 1058,768 C1086,720 1002,692 1042,642 C1082,592 1175,576 1152,535 C1136,506 1085,498 1098,468"
+        fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Delicate Footprints Walking Up Alongside the Ribbon -->
+  <g fill="#7FA9D4" opacity="0.65">
+    <ellipse cx="972" cy="842" rx="7" ry="4" transform="rotate(-18 972 842)"/>
+    <ellipse cx="998" cy="825" rx="6.5" ry="3.8" transform="rotate(-24 998 825)"/>
+    <ellipse cx="1014" cy="798" rx="6" ry="3.5" transform="rotate(-12 1014 798)"/>
+    <ellipse cx="1032" cy="780" rx="5.5" ry="3.2" transform="rotate(-10 1032 780)"/>
+    <ellipse cx="1036" cy="744" rx="5" ry="3" transform="rotate(-28 1036 744)"/>
+    <ellipse cx="1018" cy="726" rx="4.5" ry="2.6" transform="rotate(-35 1018 726)"/>
+    <ellipse cx="1028" cy="676" rx="4" ry="2.4" transform="rotate(-20 1028 676)"/>
+    <ellipse cx="1044" cy="656" rx="3.8" ry="2.2" transform="rotate(-15 1044 656)"/>
+    <ellipse cx="1076" cy="616" rx="3.2" ry="1.9" transform="rotate(-22 1076 616)"/>
+    <ellipse cx="1102" cy="596" rx="2.8" ry="1.6" transform="rotate(-22 1102 596)"/>
+  </g>
+
+  <!-- 7. Lone Determined Emperor Penguin Facing the Summit -->
+  <g transform="translate(972, 742)">
+    <!-- Soft Snow Contact Shadow -->
+    <ellipse cx="0" cy="70" rx="30" ry="8" fill="#8AB2DA" opacity="0.45"/>
+    <!-- Left & Right Feet -->
+    <ellipse cx="-11" cy="66" rx="8" ry="3.5" fill="#E67E22"/>
+    <ellipse cx="11" cy="66" rx="8" ry="3.5" fill="#E67E22"/>
+    <!-- Outstretched Flippers (Balanced Walk) -->
+    <path d="M-20,16 Q-42,26 -49,44 Q-36,41 -22,30 Z" fill="#0B1F42"/>
+    <path d="M20,16 Q42,24 50,42 Q36,39 22,29 Z" fill="#0B1F42"/>
+    <!-- Outer Back Silhouette -->
+    <path d="M0,-22 C16,-22 25,-6 27,22 C28,48 22,64 0,66 C-22,64 -28,48 -27,22 C-25,-6 -16,-22 0,-22 Z" fill="#0B1F42"/>
+    <!-- Subtle Warm Back Highlight -->
+    <path d="M4,-19 C17,-18 24,-3 25,24 C25,46 19,60 6,63 C14,50 15,16 4,-19 Z" fill="#1F3E6E" opacity="0.8"/>
+    <!-- Soft Silver-White Plump Belly Rim -->
+    <ellipse cx="-2" cy="30" rx="14" ry="26" fill="#DCE8F5" opacity="0.28"/>
+    <!-- Head & Warm Ear-Patch Hint (Profile Facing Summit) -->
+    <circle cx="0" cy="-24" r="13.5" fill="#0B1F42"/>
+    <path d="M8,-27 Q16,-25 18,-21 Q12,-20 8,-22 Z" fill="#F59E0B"/>
+    <path d="M5,-18 Q11,-17 11,-10 Q7,-11 4,-15 Z" fill="#FFD07F" opacity="0.85"/>
+    <circle cx="7" cy="-26" r="1.4" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "archana-portfolio",
+  "version": "2.0.0",
+  "description": "Cinematic 3D personal portfolio website of A. Archana - Aspiring Software Engineer & CSE Student",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node -c server.js && node -c script.js && node -c three-scene.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "portfolio",
+    "threejs",
+    "gsap",
+    "3d",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "A. Archana",
+  "license": "ISC"
+}
